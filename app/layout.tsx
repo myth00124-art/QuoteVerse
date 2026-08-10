@@ -39,17 +39,26 @@ export const metadata: Metadata = {
   openGraph: {
     title: "QuoteVerse | คลังคำคม 2 ภาษา เพื่อทุกความรู้สึก",
     description:
-      "รวมคำคมภาษาไทยและภาษาอังกฤษสำหรับความรัก กำลังใจ ชีวิต และช่วงเวลาที่อยากหยุดพักใจ",
+      "รวมคำคมภาษาไทยและภาษาอังกฤษสำหรับความรัก กำลังใจ ชีวิต และช่วงเวลาที่อยากหยุดพักใจ พร้อมระบบ Flower Meaning เพื่อความรู้สึกที่ลึกซึ้งขึ้น",
     type: "website",
     url: "https://quoteverse.example.com",
     siteName: "QuoteVerse",
+    images: [
+      {
+        url: "/quoteverse-icon.svg",
+        width: 1200,
+        height: 630,
+        alt: "QuoteVerse",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "QuoteVerse | คลังคำคม 2 ภาษา เพื่อทุกความรู้สึก",
     description:
-      "รวมคำคมภาษาไทยและภาษาอังกฤษสำหรับความรัก กำลังใจ ชีวิต และช่วงเวลาที่อยากหยุดพักใจ",
+      "รวมคำคมภาษาไทยและภาษาอังกฤษสำหรับความรัก กำลังใจ ชีวิต และช่วงเวลาที่อยากหยุดพักใจ พร้อมระบบ Flower Meaning เพื่อความรู้สึกที่ลึกซึ้งขึ้น",
     creator: "@quoteverse",
+    images: ["/quoteverse-icon.svg"],
   },
 };
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { categories } from "../data/categories";
 import { quotes } from "../data/quotes";
+import { flowerMeanings } from "../data/flowers";
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -29,6 +30,16 @@ export default function Home() {
     () => categories.find((item) => item.slug === featuredQuote.category),
     [featuredQuote.category]
   );
+
+  const dailyFlower = useMemo(() => {
+    const today = new Date();
+    const dayOfYear = Math.floor(
+      (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) /
+        (1000 * 60 * 60 * 24)
+    );
+
+    return flowerMeanings[dayOfYear % flowerMeanings.length];
+  }, []);
 
   useEffect(() => {
     const storedFavorites = window.localStorage.getItem("quoteverse-favorites");
@@ -78,117 +89,158 @@ export default function Home() {
   return (
     <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
-        <section className="overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-[0_20px_70px_rgba(181,106,63,0.14)] backdrop-blur sm:p-8 lg:p-10">
-          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            <div className="text-center lg:text-left">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-700">
-                <span>🤍</span>
-                <span>คำคม 2 ภาษา สำหรับใจคุณ</span>
-              </div>
+        <section className="rounded-[2rem] border border-stone-200/80 bg-white/80 p-6 shadow-[0_20px_70px_rgba(181,106,63,0.14)] backdrop-blur sm:p-8 lg:p-10">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-700">
+              <span>🤍</span>
+              <span>คลังคำคม 2 ภาษา</span>
+            </div>
 
-              <div className="flex items-center justify-center gap-3 lg:justify-start">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-xl shadow-sm">
-                  ✦
-                </div>
-                <h1 className="text-4xl font-bold tracking-tight text-stone-800 sm:text-5xl">
+            <div className="flex items-center justify-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e7ccb2] bg-[linear-gradient(135deg,#fff6eb_0%,#f6e5d3_100%)] shadow-sm">
+                <svg viewBox="0 0 64 64" className="h-7 w-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="56" height="56" rx="16" fill="#FCF3E8" />
+                  <path d="M20 24C20 18.4772 24.4772 14 30 14H34C39.5228 14 44 18.4772 44 24V27C44 32.5228 39.5228 37 34 37H30C24.4772 37 20 32.5228 20 27V24Z" fill="#8B5E3C" />
+                  <path d="M24 42C24 35.3726 29.3726 30 36 30H38C44.6274 30 50 35.3726 50 42V44C50 50.6274 44.6274 56 38 56H36C29.3726 56 24 50.6274 24 44V42Z" fill="#D77D5B" />
+                  <path d="M24 24C24 20.134 27.134 17 31 17H33C36.866 17 40 20.134 40 24V27C40 30.866 36.866 34 33 34H31C27.134 34 24 30.866 24 27V24Z" fill="#FFF8F2" />
+                  <path d="M22 48C22 43.5817 25.5817 40 30 40H32C36.4183 40 40 43.5817 40 48V49C40 53.4183 36.4183 57 32 57H30C25.5817 57 22 53.4183 22 49V48Z" fill="#7B8B6E" />
+                  <path d="M31 22L35 32L46 33L37 41L39 52L31 45L23 52L25 41L16 33L27 32L31 22Z" fill="#7B8B6E" />
+                </svg>
+              </div>
+              <div className="text-left">
+                <h1 className="text-4xl font-semibold tracking-tight text-stone-800 sm:text-5xl">
                   QuoteVerse
                 </h1>
-              </div>
-
-              <p className="mt-4 text-lg leading-8 text-stone-600 sm:text-xl">
-                คลังคำคมที่อบอุ่น เรียบง่าย และตรงใจ เพื่อให้ทุกวันของคุณมีคำที่รู้สึกชื่นใจ
-              </p>
-
-              <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row lg:items-start">
-                <div className="w-full max-w-xl rounded-full border border-stone-200 bg-white/90 px-4 py-3 shadow-sm">
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder="🔍 ค้นหาคำคม..."
-                    className="w-full bg-transparent text-sm outline-none placeholder:text-stone-400"
-                  />
-                </div>
-
-                <Link
-                  href="/favorites"
-                  className="rounded-full bg-stone-800 px-4 py-3 text-sm font-medium text-white transition hover:bg-stone-700"
-                >
-                  ❤️ คำคมโปรด
-                </Link>
-              </div>
-
-              <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <span className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-700">
-                  {quotes.length} คำคม
-                </span>
-                <span className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-600">
-                  5 หมวดหมู่
-                </span>
-                <span className="rounded-full bg-rose-50 px-3 py-1 text-sm text-rose-700">
-                  ค้นหา + Favorite
-                </span>
+                <p className="mt-1 text-sm font-medium uppercase tracking-[0.25em] text-stone-500">
+                  คำคม 2 ภาษา
+                </p>
               </div>
             </div>
 
-            <div className="rounded-[1.5rem] bg-gradient-to-br from-[#fff5ea] via-[#fffaf5] to-[#f6e6da] p-5 shadow-inner">
+            <p className="mt-3 text-lg leading-8 text-stone-600 sm:text-xl">
+              สำหรับวันที่หัวใจต้องการกำลังใจ
+            </p>
+
+            <div className="mt-6 flex w-full max-w-xl flex-col gap-3 sm:flex-row">
+              <div className="flex-1 rounded-full border border-stone-200 bg-white/90 px-4 py-3 shadow-sm">
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="🔍 ค้นหาคำคม..."
+                  className="w-full bg-transparent text-sm outline-none placeholder:text-stone-400"
+                />
+              </div>
+
+              <Link
+                href="/favorites"
+                className="rounded-full bg-stone-800 px-4 py-3 text-sm font-medium text-white transition hover:bg-stone-700"
+              >
+                ❤️ คำคมโปรด
+              </Link>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-stone-500">
+              <span className="rounded-full bg-stone-100 px-3 py-1">
+                {quotes.length} คำคม
+              </span>
+              <span className="rounded-full bg-stone-100 px-3 py-1">
+                {categories.length} หมวดหมู่
+              </span>
+              <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-700">
+                Search + Favorite
+              </span>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-stone-600">
+              <Link
+                href="/about"
+                className="underline decoration-stone-300 underline-offset-4"
+              >
+                เกี่ยวกับ QuoteVerse
+              </Link>
+              <Link
+                href="/flowers"
+                className="underline decoration-stone-300 underline-offset-4"
+              >
+                🌸 Flower Gallery
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-[1.75rem] border border-stone-200 bg-white/80 p-5 shadow-sm sm:p-6">
+          <div className="flex items-start justify-between gap-3">
+            <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">
-                คำคมวันนี้
+                คำคมแนะนำ
               </p>
-
-              <div className="mt-3 rounded-[1.25rem] border border-white/70 bg-white/80 p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm text-stone-500">
-                      {featuredCategory?.name ?? "คำคม"}
-                    </p>
-                    <h2 className="mt-1 text-xl font-semibold text-stone-800">
-                      {featuredQuote.title}
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleFavorite(featuredQuote.id)}
-                    className="text-2xl transition hover:scale-110"
-                    aria-label={
-                      favorites.includes(featuredQuote.id)
-                        ? "เลิกถูกใจ"
-                        : "ถูกใจคำคมนี้"
-                    }
-                  >
-                    {favorites.includes(featuredQuote.id) ? "❤️" : "♡"}
-                  </button>
-                </div>
-
-                <p className="mt-4 text-lg leading-8 text-stone-700">
-                  {featuredQuote.thai.split("\n").map((line, index) => (
-                    <span key={`${featuredQuote.id}-${index}`}>
-                      {line}
-                      {index < featuredQuote.thai.split("\n").length - 1 && <br />}
-                    </span>
-                  ))}
-                </p>
-
-                <p className="mt-3 text-sm italic text-stone-500">
-                  {featuredQuote.english}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link
-                    href={`/quote/${featuredQuote.id}`}
-                    className="rounded-full bg-stone-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-700"
-                  >
-                    อ่านรายละเอียด
-                  </Link>
-                  <Link
-                    href="/category/daily"
-                    className="rounded-full bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition hover:shadow-md"
-                  >
-                    ดูคำคมทั้งหมด
-                  </Link>
-                </div>
-              </div>
+              <h2 className="mt-1 text-xl font-semibold text-stone-800">
+                {featuredQuote.title}
+              </h2>
             </div>
+            <button
+              type="button"
+              onClick={() => toggleFavorite(featuredQuote.id)}
+              className="text-2xl transition hover:scale-110"
+              aria-label={
+                favorites.includes(featuredQuote.id)
+                  ? "เลิกถูกใจ"
+                  : "ถูกใจคำคมนี้"
+              }
+            >
+              {favorites.includes(featuredQuote.id) ? "❤️" : "♡"}
+            </button>
+          </div>
+
+          <p className="mt-4 text-lg leading-8 text-stone-700">
+            {featuredQuote.thai.split("\n").map((line, index) => (
+              <span key={`${featuredQuote.id}-${index}`}>
+                {line}
+                {index < featuredQuote.thai.split("\n").length - 1 && <br />}
+              </span>
+            ))}
+          </p>
+
+          <p className="mt-3 text-sm italic text-stone-500">
+            {featuredQuote.english}
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href={`/quote/${featuredQuote.id}`}
+              className="rounded-full bg-stone-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-700"
+            >
+              อ่านรายละเอียด
+            </Link>
+            <Link
+              href="/category/daily"
+              className="rounded-full bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition hover:shadow-md"
+            >
+              ดูคำคมทั้งหมด
+            </Link>
+          </div>
+        </section>
+
+        <section className="rounded-[1.75rem] border border-stone-200 bg-[linear-gradient(135deg,#fff8f0_0%,#f7ebdc_100%)] p-5 shadow-sm sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">
+                ดอกไม้วันนี้
+              </p>
+              <h2 className="mt-1 text-xl font-semibold text-stone-800">
+                {dailyFlower.icon} {dailyFlower.name}
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-stone-600">
+                {dailyFlower.meaning}
+              </p>
+            </div>
+            <Link
+              href={`/flower/${dailyFlower.name.toLowerCase()}`}
+              className="rounded-full bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition hover:shadow-md"
+            >
+              อ่านความหมาย
+            </Link>
           </div>
         </section>
 

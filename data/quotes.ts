@@ -1,6 +1,9 @@
 import { Quote } from "./types";
 
 export const quotes: Quote[] = [
+  // =========================================================
+  // MORNING — ID 1–20
+  // =========================================================
   {
     id: 1,
     title: "เช้าวันใหม่",
@@ -68,7 +71,7 @@ export const quotes: Quote[] = [
   },
   {
     id: 9,
-    title: "คำสัญญา", 
+    title: "คำสัญญา",
     thai: "สัญญากับตัวเองในเช้านี้\nให้รักตัวเองอย่างจริงใจ",
     english: "Promise yourself this morning to love yourself sincerely.",
     category: "morning",
@@ -162,6 +165,10 @@ export const quotes: Quote[] = [
     category: "morning",
     tags: ["comfort", "morning"],
   },
+
+  // =========================================================
+  // DAILY — ID 21–40
+  // =========================================================
   {
     id: 21,
     title: "เวลาที่มีค่า",
@@ -218,7 +225,8 @@ export const quotes: Quote[] = [
     id: 27,
     title: "สิ่งที่เรากล้าเลือก",
     thai: "บางครั้งชีวิตไม่ต้องมีคำตอบทั้งหมด\nแค่เรากล้าเลือกสิ่งที่ดีต่อใจ",
-    english: "Sometimes life does not need all the answers, only a choice that feels right.",
+    english:
+      "Sometimes life does not need all the answers, only a choice that feels right.",
     category: "daily",
     tags: ["choice", "daily"],
   },
@@ -329,6 +337,10 @@ export const quotes: Quote[] = [
     tags: ["success", "daily"],
     featured: true,
   },
+
+  // =========================================================
+  // LOVE — ID 41–60
+  // =========================================================
   {
     id: 41,
     title: "รักตัวเอง",
@@ -350,7 +362,8 @@ export const quotes: Quote[] = [
     id: 43,
     title: "คิดถึงอยู่เสมอ",
     thai: "บางครั้งความคิดถึง\nไม่ได้หมายถึงการได้เจอเสมอไป",
-    english: "Sometimes longing is not about seeing each other, but about carrying them in your heart.",
+    english:
+      "Sometimes longing is not about seeing each other, but about carrying them in your heart.",
     category: "love",
     tags: ["longing", "love"],
   },
@@ -494,6 +507,10 @@ export const quotes: Quote[] = [
     tags: ["center", "love"],
     featured: true,
   },
+
+  // =========================================================
+  // NIGHT — ID 61–80
+  // =========================================================
   {
     id: 61,
     title: "พักหัวใจ",
@@ -516,7 +533,8 @@ export const quotes: Quote[] = [
     id: 63,
     title: "ลืมเรื่องราวที่หนัก",
     thai: "บางคืนเราไม่จำเป็นต้องคิดอะไรมาก\nแค่ปล่อยให้ความเหนื่อยผ่านไป",
-    english: "Some nights we do not need to think much, only let the tiredness pass.",
+    english:
+      "Some nights we do not need to think much, only let the tiredness pass.",
     category: "night",
     tags: ["release", "night"],
   },
@@ -622,7 +640,7 @@ export const quotes: Quote[] = [
   {
     id: 76,
     title: "ปล่อยให้โลกเงียบ",
-    thai: "ให้โลกเงียบลงชั่วขณะ\nแล้วปล่อยให้ใจเราได้ breathe",
+    thai: "ให้โลกเงียบลงชั่วขณะ\nแล้วปล่อยให้ใจเราได้หายใจ",
     english: "Let the world fall quiet for a moment, and let your heart breathe.",
     category: "night",
     tags: ["quiet", "night"],
@@ -660,6 +678,10 @@ export const quotes: Quote[] = [
     tags: ["clarity", "night"],
     featured: true,
   },
+
+  // =========================================================
+  // FLOWER — ID 81–120
+  // =========================================================
   {
     id: 81,
     title: "ดอกไม้",
@@ -730,7 +752,7 @@ export const quotes: Quote[] = [
   {
     id: 89,
     title: "การปลูกฝัง",
-    thai: "ทุกสิ่งที่งามงาม\nต้องใช้เวลาและความเอาใจใส่",
+    thai: "ทุกสิ่งที่งดงาม\nต้องใช้เวลาและความเอาใจใส่",
     english: "Everything beautiful requires time and care.",
     category: "flower",
     tags: ["care", "flower"],
@@ -825,5 +847,193 @@ export const quotes: Quote[] = [
     category: "flower",
     tags: ["beauty", "flower"],
     featured: true,
+  },
+
+  // =========================================================
+  // FLOWER — ID 101–120
+  // =========================================================
+  {
+    id: 101,
+    title: "กุหลาบกับหนาม",
+    thai: "กุหลาบสวยเพราะมีหนาม\nและบางครั้งชีวิตก็สวยงามขึ้น\nเพราะสิ่งที่เราเคยผ่านมันมา",
+    english:
+      "Roses are beautiful with their thorns, and sometimes life becomes more beautiful because of what we have been through.",
+    category: "flower",
+    tags: ["rose", "healing", "life"],
+  },
+  {
+    id: 102,
+    title: "ทานตะวันแห่งความหวัง",
+    thai: "เป็นเหมือนทานตะวันนะ\nแม้บางวันจะมองไม่เห็นแสง\nก็ยังเชื่อว่าวันพรุ่งนี้จะมีแสงเสมอ",
+    english:
+      "Be like a sunflower. Even when you cannot see the light, believe that tomorrow will bring it.",
+    category: "flower",
+    tags: ["sunflower", "hope", "healing"],
+    featured: true,
+  },
+  {
+    id: 103,
+    title: "ดอกไม้ที่บานช้า",
+    thai: "ดอกไม้บางดอกใช้เวลานานกว่าจะบาน\nเหมือนกับเรา\nช้าไม่ได้แปลว่าไปไม่ถึง",
+    english:
+      "Some flowers take longer to bloom. Just like us, being slow does not mean we will not get there.",
+    category: "flower",
+    tags: ["bloom", "growth", "healing"],
+  },
+  {
+    id: 104,
+    title: "ลาเวนเดอร์ในวันที่เหนื่อย",
+    thai: "ลาเวนเดอร์สอนให้เรารู้ว่า\nความสงบไม่จำเป็นต้องอยู่ที่ไหนไกล\nบางครั้งแค่ได้พักใจก็เพียงพอ",
+    english:
+      "Lavender reminds us that peace does not have to be far away. Sometimes the heart simply needs to rest.",
+    category: "flower",
+    tags: ["lavender", "peace", "healing"],
+  },
+  {
+    id: 105,
+    title: "เดซี่เล็ก ๆ",
+    thai: "เดซี่อาจเป็นเพียงดอกไม้เล็ก ๆ\nแต่ก็ยังทำให้วันที่ธรรมดาดูสดใสขึ้น\nเหมือนความสุขเล็ก ๆ ในชีวิต",
+    english:
+      "A daisy may be small, yet it can brighten an ordinary day, just like the little joys in life.",
+    category: "flower",
+    tags: ["daisy", "happiness", "healing"],
+  },
+  {
+    id: 106,
+    title: "ไลเซนทัสแห่งความผูกพัน",
+    thai: "บางคนอาจไม่ได้อยู่ข้างเราอีกแล้ว\nแต่ความทรงจำดี ๆ ยังบานอยู่ในใจ\nเหมือนดอกไม้ที่ไม่เคยหายไป",
+    english:
+      "Some people may no longer be beside us, but beautiful memories can still bloom within our hearts.",
+    category: "flower",
+    tags: ["lisianthus", "memory", "love"],
+  },
+  {
+    id: 107,
+    title: "ดอกไม้สีขาว",
+    thai: "ดอกไม้สีขาวไม่ได้หมายถึงชีวิตที่ไร้ความเจ็บปวด\nแต่มันเตือนว่า\nเรายังเลือกความอ่อนโยนได้เสมอ",
+    english:
+      "White flowers do not mean a life without pain. They remind us that we can always choose gentleness.",
+    category: "flower",
+    tags: ["white-flower", "gentle", "healing"],
+  },
+  {
+    id: 108,
+    title: "ดอกไม้หลังสายฝน",
+    thai: "อย่าเกลียดวันที่ฝนตก\nเพราะดอกไม้เองก็ต้องการฝน\nเพื่อเติบโตในวันข้างหน้า",
+    english:
+      "Do not hate rainy days. Even flowers need rain to grow toward tomorrow.",
+    category: "flower",
+    tags: ["rain", "growth", "hope"],
+  },
+  {
+    id: 109,
+    title: "รากที่ไม่มีใครเห็น",
+    thai: "ก่อนที่ดอกไม้จะบาน\nมันต้องสร้างรากอย่างเงียบ ๆ\nชีวิตของเราก็เช่นกัน",
+    english:
+      "Before a flower blooms, it grows its roots quietly. Our lives are the same.",
+    category: "flower",
+    tags: ["roots", "growth", "life"],
+    featured: true,
+  },
+  {
+    id: 110,
+    title: "อย่าเปรียบดอกไม้",
+    thai: "อย่าเอาดอกไม้ของเรา\nไปเปรียบเทียบกับสวนของใคร\nเพราะทุกชีวิตมีฤดูกาลของตัวเอง",
+    english:
+      "Do not compare your flower to someone else's garden. Every life has its own season.",
+    category: "flower",
+    tags: ["comparison", "self-love", "growth"],
+  },
+  {
+    id: 111,
+    title: "ความรักเหมือนดอกไม้",
+    thai: "ความรักก็เหมือนดอกไม้\nต้องการเวลา ความใส่ใจ และการดูแล\nจึงจะเติบโตอย่างสวยงาม",
+    english:
+      "Love is like a flower. It needs time, care, and attention to grow beautifully.",
+    category: "flower",
+    tags: ["love", "care", "flower"],
+  },
+  {
+    id: 112,
+    title: "ดอกไม้กับการปล่อยวาง",
+    thai: "เมื่อดอกไม้ถึงเวลาร่วงโรย\nไม่ได้หมายความว่าความงามหายไป\nบางสิ่งเพียงแค่ถึงเวลาต้องปล่อย",
+    english:
+      "When a flower fades, its beauty is not gone. Some things simply reach their time to be released.",
+    category: "flower",
+    tags: ["letting-go", "healing", "flower"],
+  },
+  {
+    id: 113,
+    title: "เมล็ดพันธุ์แห่งความหวัง",
+    thai: "ตราบใดที่หัวใจยังมีความหวัง\nก็เหมือนเรายังมีเมล็ดพันธุ์เล็ก ๆ\nรอวันที่จะเบ่งบาน",
+    english:
+      "As long as the heart has hope, there is still a little seed waiting to bloom.",
+    category: "flower",
+    tags: ["hope", "seed", "healing"],
+    featured: true,
+  },
+  {
+    id: 114,
+    title: "ดอกไม้ที่ไม่มีใครเห็น",
+    thai: "แม้ไม่มีใครเห็นดอกไม้กำลังบาน\nมันก็ยังคงทำหน้าที่ของมัน\nเราเองก็ไม่จำเป็นต้องพิสูจน์ตัวเองให้ทุกคนเห็น",
+    english:
+      "Even when no one sees a flower bloom, it still blooms. We do not need to prove ourselves to everyone.",
+    category: "flower",
+    tags: ["self-worth", "healing", "flower"],
+  },
+  {
+    id: 115,
+    title: "ความงามที่ใช้เวลา",
+    thai: "ความงามบางอย่างไม่ได้เกิดขึ้นในชั่วข้ามคืน\nแต่ค่อย ๆ เติบโต\nเหมือนดอกไม้ที่รอวันเบ่งบาน",
+    english:
+      "Some beauty does not appear overnight. It grows slowly, like a flower waiting to bloom.",
+    category: "flower",
+    tags: ["beauty", "patience", "growth"],
+  },
+  {
+    id: 116,
+    title: "กลิ่นหอมของความทรงจำ",
+    thai: "บางความทรงจำเหมือนกลิ่นดอกไม้\nแม้เวลาจะผ่านไป\nแต่เพียงนึกถึงก็ยังรู้สึกอบอุ่น",
+    english:
+      "Some memories are like the scent of flowers. Even after time passes, remembering them can still feel warm.",
+    category: "flower",
+    tags: ["memory", "warmth", "healing"],
+  },
+  {
+    id: 117,
+    title: "ดอกไม้แห่งการให้อภัย",
+    thai: "การให้อภัยไม่ใช่การลืมสิ่งที่เกิดขึ้น\nแต่คือการเปิดพื้นที่ในหัวใจ\nให้ดอกไม้ดอกใหม่ได้เติบโต",
+    english:
+      "Forgiveness is not forgetting what happened. It is making room in the heart for something new to grow.",
+    category: "flower",
+    tags: ["forgiveness", "healing", "growth"],
+  },
+  {
+    id: 118,
+    title: "ดอกไม้ในใจ",
+    thai: "ดูแลหัวใจตัวเองให้ดี\nเหมือนดูแลดอกไม้ที่เรารัก\nเพราะหัวใจเองก็ต้องการการดูแล",
+    english:
+      "Take care of your heart like a flower you love, because the heart needs care too.",
+    category: "flower",
+    tags: ["self-love", "care", "healing"],
+  },
+  {
+    id: 119,
+    title: "วันที่พร้อมจะบาน",
+    thai: "ไม่ต้องรีบเป็นดอกไม้ที่สวยที่สุด\nแค่ค่อย ๆ ดูแลตัวเอง\nจนถึงวันที่เราพร้อมจะเบ่งบาน",
+    english:
+      "You do not need to become the most beautiful flower. Simply care for yourself until you are ready to bloom.",
+    category: "flower",
+    tags: ["self-love", "bloom", "healing"],
+    featured: true,
+  },
+  {
+    id: 120,
+    title: "ดอกไม้ของเราเอง",
+    thai: "ชีวิตไม่จำเป็นต้องบานเหมือนใคร\nขอเพียงเป็นดอกไม้ในแบบของเรา\nก็สวยงามเพียงพอแล้ว",
+    english:
+      "Life does not need to bloom like anyone else's. Being our own kind of flower is beautiful enough.",
+    category: "flower",
+    tags: ["self-love", "flower", "healing"],
   },
 ];
